@@ -1,0 +1,118 @@
+create table User1(
+	username varchar(50) primary key,
+	u_password varchar(50),
+	email varchar(50),
+	address varchar(50)
+);
+
+create table Employee(
+	emp_ID varchar(50) primary key,
+	emp_name varchar(50),
+	emp_password varchar(50)
+);
+
+
+
+create table Clothing(
+	prod_ID varchar(10) primary key,
+	p_name varchar(50),
+	p_size varchar(5),
+	brand varchar(20),
+	price integer
+);
+
+create table Grocery(
+	prod_ID varchar(10) primary key,
+	p_name varchar(50),
+	price integer
+);
+
+create table Accessories(
+	prod_ID varchar(10) primary key,
+	p_name varchar(50),
+	brand varchar(20),
+	price integer
+);
+
+create table Footwear(
+	prod_ID varchar(10) primary key,
+	p_name varchar(50),
+	p_size varchar(5),
+	brand varchar(20),
+	price integer
+);
+
+create table Electronics(
+	prod_ID varchar(10) primary key,
+	p_name varchar(50),
+	brand varchar(20),
+	price integer
+);
+
+create table Cart(
+	prod_ID varchar(50),
+	p_name varchar(50),
+	total_price integer
+);
+
+create table Shipping(
+	username varchar(50),
+	address varchar(30),
+	delivery_date date,
+	order_date date,
+	courier varchar(50),
+	foreign key (username) references User1
+);
+
+
+insert into User1 values('Maria Machado','student','maria@gmail.com','San Fransisco');
+insert into User1 values('Lisa Lesley','student123','lisa@gmail.com','Paris');
+insert into User1 values('Sherwin Sainz','abc123','sherwin@gmail.com','Manipal');
+insert into User1 values('Juliana Rebello','def456','juliana@gmail.com','Los Angeles');
+insert into User1 values('Shanon D Sa','student456','shanon@gmail.com','Salzburg');
+insert into User1 values('Nethen D Silva','xyz678','diana@gmail.com','Managalore');
+
+
+
+insert into Employee values('P123','Akshay','emp123');
+insert into Employee values('P456','Tom','emp456');
+insert into Employee values('P678','Manyu','emp678');
+insert into Employee values('P123','Akshay','emp123');
+
+
+insert into Clothing values('C01','White Oversized T-Shirt','L','Guns and Roses',1999);
+insert into Clothing values('C02','Plain Black Top','M','Nike',399);
+insert into Clothing values('C03','Hooded Sweatshirt','XL','Puma',3499);
+insert into Clothing values('C04','Tommy Hilfiger T-Shirt','S','Tommy Hilfiger',899);
+insert into Clothing values('C05','Gucci T-Shirt','M','Gucci',4999);
+insert into Clothing values('C06','Nike Sports Shirt','M','Nike',1599);
+
+
+insert into Grocery values ('G01', 'Aashirvaad', 499);
+insert into Grocery values ('G02', 'Buscuits', 49);
+insert into Grocery values ('G03', 'Bread', 45);
+insert into Grocery values ('G04', 'Chocolates', 99);
+insert into Grocery values ('G05', 'Organic Coffee', 299);
+insert into Grocery values ('G06', 'Saffola Oil', 649);
+
+insert into Accessories values ('A01', 'Leather Belt', 'Park Avenue', 499);
+insert into Accessories values ('A02', 'Gold Bracelet', 'Urbanic', 459);
+insert into Accessories values ('A03', 'Sports sun cap', 'Decathlon', 299);
+insert into Accessories values ('A04', 'Womens Handbag', 'Capresse', 2199);
+insert into Accessories values ('A05', 'Sunglasses', 'Ray Ban', 7999);
+insert into Accessories values ('A06', 'Analog Mens Watch', 'Fossil', 7500);
+
+insert into Footwear values ('F01', ' Girls running shoes', 'S', 'Adidas', 4999);
+insert into Footwear values ('F02', ' Running shoes', 'M', 'Nike', 4499);
+insert into Footwear values ('F03', ' Sneakers', 'L', 'Nike', 3299 );
+insert into Footwear values ('F04', 'Adidas trail shoes', 'L', 'Adidas', 2499 );
+insert into Footwear values ('F05', 'Adidas running shoes', 'M', 'Adidas', 399 );
+insert into Footwear values ('F06', ' Tennis shoes', 'S', 'Nike',1999);
+
+insert into Electronics values ('E01', 'Samsung S 22 ultra', 'Samsung', 119000);
+insert into Electronics values ('E02', 'Airpods', 'Apple', 14999);
+insert into Electronics values ('E03', 'Xbox 1S', 'Microsoft', 60000);
+insert into Electronics values ('E04', 'Lenovo Ideapad', 'Lenovo', 61999);
+insert into Electronics values ('E05', 'LapCare wired mouse', 'LapCare', 399);
+insert into Electronics values ('E06', 'JBL Bluetooth headphone', 'JBL', 2499);
+
